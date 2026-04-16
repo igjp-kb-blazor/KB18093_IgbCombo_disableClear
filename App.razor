@@ -1,0 +1,23 @@
+<div style="max-width:250px; margin:24px auto; display:flex; flex-direction:column; gap:24px;">
+
+    <IgbCombo Data="_data"
+              DisableClear="true"
+              @bind-Value="_selectedPerson"
+              DisplayKey="@nameof(Person.Name)"
+              ValueKey="@nameof(Person.Id)">
+    </IgbCombo>
+
+</div>
+
+@code 
+{
+	private object[] _selectedPerson = new object[] { 2, 3 };
+
+    private record Person(int Id, string Name);
+    private readonly IEnumerable<Person> _data = new Person[]
+    {
+        new(1, "Taro"),
+        new(2, "Hanako"),
+        new(3, "Jiro" ),
+    };
+}
